@@ -1,0 +1,23 @@
+/* Tideglass Labyrinth — the whole game is one 1280x480 canvas, scaled to fit
+   any desktop window while keeping its wide chart-table proportions. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: radial-gradient(1200px 600px at 50% 30%, #0b2e3d 0%, #04141d 62%, #020a10 100%);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#stage {
+  height: 100%; display: grid; place-items: center; padding: 12px;
+}
+#game {
+  width: min(100%, calc((100vh - 24px) * 1280 / 480));
+  aspect-ratio: 1280 / 480;
+  display: block; border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 1px rgba(127, 231, 220, .25);
+  cursor: crosshair; touch-action: none; user-select: none;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
